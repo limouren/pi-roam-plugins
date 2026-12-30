@@ -1,0 +1,8 @@
+{
+	"name": "limouren.auto-archive",
+	"version": "0.1.0",
+	"title": "Auto-archive sessions",
+	"description": "Archive inactive sessions after a configurable number of days. Keep pinned, running and shared sessions.",
+	"icon": "archive",
+	"requires": ["pi.coding", "pi.sessions"]
+}

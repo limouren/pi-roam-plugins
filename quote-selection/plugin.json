@@ -1,0 +1,8 @@
+{
+	"name": "limouren.quote-selection",
+	"version": "0.1.0",
+	"title": "Quote selection",
+	"description": "Select part of a conversation message and press R or click Quote to reply inline.",
+	"icon": "reply",
+	"requires": ["pi.transcript"]
+}

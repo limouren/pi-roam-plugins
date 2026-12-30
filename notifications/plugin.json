@@ -1,0 +1,8 @@
+{
+  "name": "limouren.notifications",
+  "version": "0.1.0",
+  "title": "Desktop notifications",
+  "description": "Notify this browser when Pi responds or fails after your message.",
+  "icon": "chat_bubble",
+  "requires": ["pi.sessions", "pi.harness", "pi.preferences"]
+}
