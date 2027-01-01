@@ -1,8 +1,0 @@
-{
-	"name": "@limouren/quote-selection",
-	"version": "0.1.0",
-	"private": true,
-	"type": "module",
-	"devDependencies": { "@earendil-works/pi-roam": "^1.10.0" },
-	"peerDependencies": { "@earendil-works/pi-roam": "^1.10.0" }
-}

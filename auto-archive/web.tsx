@@ -10,6 +10,7 @@ import {
 	ValueRow,
 } from "@earendil-works/pi-roam/v1/web";
 import { useState } from "react";
+
 import { autoArchive, AutoArchive, Days } from "./plugin.ts";
 
 const READ = ["days"] as const;
@@ -84,7 +85,7 @@ function ArchiveSetting() {
 			<ErrorLine text={valid ? action.error : t("invalid")} />
 			<ValueRow
 				label={t("cleanup")}
-				description={<span role="status">{status()}</span>}
+				description={<output>{status()}</output>}
 				control={
 					<Button
 						hierarchy="secondary"

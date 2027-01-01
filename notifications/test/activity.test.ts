@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+
 import { epochOf, type PersonId, type SessionId } from "@earendil-works/pi-roam/v1";
 import { INPUT_ENTRY } from "@earendil-works/pi-roam/v1/harness";
 import { ChatEntry, ROOT_MAIN, type SessionSummary } from "@earendil-works/pi-roam/v1/sessions";
+
 import { Activity, type Completion, preview, responseFor } from "../activity.ts";
 
 const me = "reader" as PersonId;

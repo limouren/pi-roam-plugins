@@ -10,6 +10,7 @@ import {
 	usePageSlot,
 } from "@earendil-works/pi-roam/v1/web";
 import { useEffect, useRef, useState } from "react";
+
 import { notify, permission } from "./browser.ts";
 import { notifications } from "./plugin.ts";
 

@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { copyFile, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { test } from "node:test";
+
 import {
 	BACKGROUND_CONTEXT as context,
 	PI_WORKSPACE,
@@ -16,13 +17,16 @@ import type { ModelId } from "@earendil-works/pi-roam/v1/providers";
 import { makeWorkspace, Things } from "@earendil-works/pi-roam/v1/server";
 import { AgentConversation, ROOT_MAIN, SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
 import { owner, TEST_MODEL_PROVIDER, testModelProvider, testServer, within } from "@earendil-works/pi-roam/v1/testing";
+
 import { Activity, responseFor } from "../activity.ts";
 import { Sessions } from "../plugin.ts";
+
+const plugin = dirname(import.meta.dirname);
 
 test("a Pi session notifies the sender using the main conversation’s final text", { timeout: 20000 }, async (t) => {
 	const root = await mkdtemp(join(tmpdir(), "notifications-"));
 	t.after(() => rm(root, { recursive: true, force: true }));
-	for (const file of ["plugin.json", "plugin.ts", "server.ts"]) await copyFile(file, join(root, file));
+	for (const file of ["plugin.json", "plugin.ts", "server.ts"]) await copyFile(join(plugin, file), join(root, file));
 	const server = await testServer({ plugins: [root, TEST_MODEL_PROVIDER] }, context);
 	try {
 		const principal = await owner(server, context);

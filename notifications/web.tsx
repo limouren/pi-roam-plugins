@@ -13,6 +13,7 @@ import {
 import { useModalRouteView, useRoute } from "@earendil-works/pi-roam/v1/web/kit";
 import { preferenceSection } from "@earendil-works/pi-roam/v1/web/preferences";
 import { useCallback, useEffect, useEffectEvent, useState } from "react";
+
 import { Activity, type Completion, responseFor } from "./activity.ts";
 import { holdLock, notify, permission, trackFocus } from "./browser.ts";
 import { Sessions } from "./plugin.ts";
@@ -88,6 +89,7 @@ function Monitor({ person, options }: Props) {
 	useEffect(() => {
 		if (!rows) return;
 		const events = activity.update(rows).filter((event) => options[event.outcome]);
+		// Activity compares each snapshot with the last, so the queue can't be derived during render.
 		if (events.length) setQueue((previous) => [...previous, ...events]);
 	}, [activity, rows, options]);
 	const done = useCallback((event: Completion) => setQueue((all) => all.filter((item) => item !== event)), []);

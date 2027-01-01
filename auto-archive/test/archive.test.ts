@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
+import { dirname } from "node:path";
 import { test } from "node:test";
+
 import {
 	BACKGROUND_CONTEXT as context,
 	epochOf,
@@ -12,13 +14,15 @@ import {
 import { makeWorkspace, setRowFacts, Things } from "@earendil-works/pi-roam/v1/server";
 import { ROOT_MAIN, SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
 import { owner, person, testServer } from "@earendil-works/pi-roam/v1/testing";
+
 import { AutoArchive } from "../plugin.ts";
 import { sweep } from "../server.ts";
 
 const day = 86_400_000;
+const plugin = dirname(import.meta.dirname);
 
 test("auto-archive on a temporary Pi", async (t) => {
-	const server = await testServer({ plugins: [process.cwd()] }, context);
+	const server = await testServer({ plugins: [plugin] }, context);
 	t.after(() => server.close(context));
 	const principal = await owner(server, context);
 	const root = server.host.root.bind(server.host);

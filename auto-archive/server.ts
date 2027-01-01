@@ -1,34 +1,35 @@
 import {
+	type Context,
+	type Ctx,
 	defineFacet,
 	evolve,
-	type Context,
+	int,
 	isChordError,
 	MyMarks,
 	NO_THING,
 	obj,
 	PI_WORKSPACE,
+	type PiRoamPrincipal,
+	type Reference,
 	reportError,
 	SelectionList,
+	type SelectionRow,
 	ShareList,
 	sleep,
-	withTicks,
 	Workspace,
-	int,
-	type Ctx,
-	type Reference,
-	type PiRoamPrincipal,
-	type SelectionRow,
 	type WorkspaceId,
+	withTicks,
 } from "@earendil-works/pi-roam/v1";
 import {
 	admitOwner,
 	People,
+	ServerRuntime,
 	serveMarks,
 	serveSelections,
-	ServerRuntime,
 	Things,
 } from "@earendil-works/pi-roam/v1/server";
 import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
+
 import { ArchivedCount, autoArchive, AutoArchive, DEFAULT_DAYS, setDays, settings } from "./plugin.ts";
 
 const HOUR = 3_600_000;
@@ -163,10 +164,12 @@ export default defineFacet((host) => {
 		};
 		// A manual request and the hourly timer must not process the same restore marks twice.
 		let active: Promise<number> | undefined;
-		const cleanUp = (ctx: Context) =>
-			(active ??= run(ctx).finally(() => {
+		const cleanUp = (ctx: Context) => {
+			active ??= run(ctx).finally(() => {
 				active = undefined;
-			}));
+			});
+			return active;
+		};
 		self.onLive(async (ctx) => {
 			await sleep(5 * 60_000, ctx);
 			for (;;) {

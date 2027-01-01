@@ -1,0 +1,40 @@
+{
+	"name": "@limouren/pi-roam-plugins",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Personal plugins for Pi Roam.",
+	"keywords": [
+		"pi-roam-plugin"
+	],
+	"type": "module",
+	"scripts": {
+		"typecheck": "tsc -p .",
+		"lint": "oxlint --deny-warnings",
+		"format": "oxfmt --write",
+		"format:check": "oxfmt --check",
+		"check": "npm run typecheck && npm run lint && npm run format:check && pi-roam plugin check .",
+		"test": "node --import @earendil-works/pi-roam/v1/testing/register --test '*/test/*.test.ts'"
+	},
+	"devDependencies": {
+		"@earendil-works/pi-roam": "1.12.0",
+		"@limouren/pi-roam-oxc": "https://github.com/limouren/pi-roam-oxc/archive/0b0a3e06ea1f30437853010d7f7c9850b6cd021b.tar.gz",
+		"@types/node": "24.19.5",
+		"oxfmt": "0.85.0",
+		"oxlint": "1.100.0",
+		"oxlint-tsgolint": "7.1.2000",
+		"typescript": "7.1.2"
+	},
+	"peerDependencies": {
+		"@earendil-works/pi-roam": "^1.12.0"
+	},
+	"engines": {
+		"node": ">=26.15.1"
+	},
+	"chord": {
+		"plugins": [
+			"auto-archive",
+			"notifications",
+			"quote-selection"
+		]
+	}
+}

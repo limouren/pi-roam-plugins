@@ -1,6 +1,7 @@
 import { Button, Composer } from "@earendil-works/elanor-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+
 import styles from "./quote-selection.module.css";
 
 const messageSelector = "[data-transcript-answer], [data-transcript-user]";
@@ -16,7 +17,10 @@ function selectedExcerpt(pane: Element) {
 	if (!message || message.closest("[data-attach-drop]") !== pane || element?.closest(editing)) return;
 	const scroller = message.closest("[data-transcript-scroller]");
 	if (!scroller) return;
-	const text = selection.toString().replace(/\r\n?/g, "\n").replace(/^\n+|\n+$/g, "");
+	const text = selection
+		.toString()
+		.replace(/\r\n?/g, "\n")
+		.replace(/^\n+|\n+$/g, "");
 	if (!text.trim()) return;
 	return { range, scroller, text };
 }
@@ -46,12 +50,15 @@ export function QuoteSelection({ label }: { label: string }) {
 	const anchor = useRef<HTMLSpanElement>(null);
 	const [position, setPosition] = useState<ReturnType<typeof buttonPosition>>();
 
-	const quote = useCallback((text: string) => {
-		window.getSelection()?.removeAllRanges();
-		actions.insert(blockquote(text), { startLine: true });
-		actions.focus({ at: "caret" });
-		setPosition(undefined);
-	}, [actions]);
+	const quote = useCallback(
+		(text: string) => {
+			window.getSelection()?.removeAllRanges();
+			actions.insert(blockquote(text), { startLine: true });
+			actions.focus({ at: "caret" });
+			setPosition(undefined);
+		},
+		[actions],
+	);
 
 	useEffect(() => {
 		// Each conversation has its own drop zone, even when several panes share a session.
@@ -97,21 +104,25 @@ export function QuoteSelection({ label }: { label: string }) {
 	return (
 		<>
 			<span ref={anchor} hidden />
-			{position && createPortal(
-				<div className={styles.floating} style={position}>
-					<Button
-						type="button"
-						density="compact"
-						hierarchy="primary"
-						aria-keyshortcuts="R"
-						onMouseDown={(event) => event.preventDefault()}
-						onClick={click}
-					>
-						{label} <kbd className={styles.key} aria-hidden="true">R</kbd>
-					</Button>
-				</div>,
-				document.body,
-			)}
+			{position &&
+				createPortal(
+					<div className={styles.floating} style={position}>
+						<Button
+							type="button"
+							density="compact"
+							hierarchy="primary"
+							aria-keyshortcuts="R"
+							onMouseDown={(event) => event.preventDefault()}
+							onClick={click}
+						>
+							{label}{" "}
+							<kbd className={styles.key} aria-hidden="true">
+								R
+							</kbd>
+						</Button>
+					</div>,
+					document.body,
+				)}
 		</>
 	);
 }
