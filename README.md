@@ -10,20 +10,30 @@ Personal plugins for [Pi Roam](https://github.com/earendil-works/pi).
 
 ## Install
 
-Clone this repository, then run:
-
 ```sh
-pi-roam plugin install <folder>
+pi-roam plugin install https://github.com/limouren/pi-roam-plugins.git
 ```
 
-Pi Roam loads all the plugins from that folder. You can turn each one off on the Plugins page.
+Pi Roam installs all three plugins. You can turn each one off on the Plugins page.
 
-## Change a plugin
+## Development
 
-1. Install Node 26.15.1 or later. Run `npm ci --ignore-scripts` once.
-2. Edit the plugin.
-3. Run `npm run format`, `npm run check` and `npm test`.
-4. Select **Apply** on the Plugins page.
+Use Node.js 26.15.1 or later. Clone this repository and run the following commands from its root:
+
+```sh
+npm ci --ignore-scripts
+npm run format
+npm run check
+npm test
+```
+
+To test local changes, install your checkout instead of the GitHub version:
+
+```sh
+pi-roam plugin install .
+```
+
+After you edit a plugin, select **Apply** on the Plugins page.
 
 Oxlint and Oxfmt use the shared [Pi Roam preset](https://github.com/limouren/pi-roam-oxc).
 
