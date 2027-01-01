@@ -13,7 +13,7 @@
 		"format": "oxfmt --write",
 		"format:check": "oxfmt --check",
 		"check": "npm run typecheck && npm run lint && npm run format:check && pi-roam plugin check .",
-		"test": "node --import @earendil-works/pi-roam/v1/testing/register --test '*/test/*.test.ts'"
+		"test": "node --import @earendil-works/pi-roam/v1/testing/register --test 'src/*/test/*.test.ts'"
 	},
 	"devDependencies": {
 		"@earendil-works/pi-roam": "1.12.0",
@@ -32,9 +32,7 @@
 	},
 	"chord": {
 		"plugins": [
-			"auto-archive",
-			"notifications",
-			"quote-selection"
+			"src/*"
 		]
 	}
 }

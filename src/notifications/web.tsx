@@ -16,8 +16,9 @@ import { useCallback, useEffect, useEffectEvent, useState } from "react";
 
 import { Activity, type Completion, responseFor } from "./activity.ts";
 import { holdLock, notify, permission, trackFocus } from "./browser.ts";
-import { Sessions } from "./plugin.ts";
-import { messages, type Options, Settings, useOptions } from "./settings.tsx";
+import { messages } from "./messages.ts";
+import { Sessions } from "./own.ts";
+import { type Options, Settings, useOptions } from "./settings.tsx";
 
 export default defineFacet((_host, self) => {
 	self.contribute(Translations, messages.translations);

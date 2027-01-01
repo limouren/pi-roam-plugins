@@ -1,4 +1,5 @@
 {
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
 	"name": "limouren.auto-archive",
 	"version": "0.1.0",
 	"title": "Auto-archive sessions",

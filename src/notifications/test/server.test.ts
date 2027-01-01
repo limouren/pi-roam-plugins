@@ -19,14 +19,15 @@ import { AgentConversation, ROOT_MAIN, SessionWorkspace } from "@earendil-works/
 import { owner, TEST_MODEL_PROVIDER, testModelProvider, testServer, within } from "@earendil-works/pi-roam/v1/testing";
 
 import { Activity, responseFor } from "../activity.ts";
-import { Sessions } from "../plugin.ts";
+import { Sessions } from "../own.ts";
 
 const plugin = dirname(import.meta.dirname);
 
 test("a Pi session notifies the sender using the main conversation’s final text", { timeout: 20000 }, async (t) => {
 	const root = await mkdtemp(join(tmpdir(), "notifications-"));
 	t.after(() => rm(root, { recursive: true, force: true }));
-	for (const file of ["plugin.json", "plugin.ts", "server.ts"]) await copyFile(join(plugin, file), join(root, file));
+	for (const file of ["plugin.json", "plugin.ts", "own.ts", "server.ts"])
+		await copyFile(join(plugin, file), join(root, file));
 	const server = await testServer({ plugins: [root, TEST_MODEL_PROVIDER] }, context);
 	try {
 		const principal = await owner(server, context);

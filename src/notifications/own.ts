@@ -1,7 +1,7 @@
-import { anyOf, attention, plugin, touchedWithin } from "@earendil-works/pi-roam/v1";
+import { anyOf, attention, touchedWithin } from "@earendil-works/pi-roam/v1";
 import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
 
-export const notifications = plugin("limouren.notifications");
+import { notifications } from "./plugin.ts";
 
 // Keep long runs in view through failure, even if their last input is no longer recent.
 export const Sessions = notifications.selection("sessions", {

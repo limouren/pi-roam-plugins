@@ -15,7 +15,7 @@ import { makeWorkspace, setRowFacts, Things } from "@earendil-works/pi-roam/v1/s
 import { ROOT_MAIN, SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
 import { owner, person, testServer } from "@earendil-works/pi-roam/v1/testing";
 
-import { AutoArchive } from "../plugin.ts";
+import { AutoArchive } from "../own.ts";
 import { sweep } from "../server.ts";
 
 const day = 86_400_000;

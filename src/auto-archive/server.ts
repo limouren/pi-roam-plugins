@@ -30,9 +30,11 @@ import {
 } from "@earendil-works/pi-roam/v1/server";
 import { SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
 
-import { ArchivedCount, autoArchive, AutoArchive, DEFAULT_DAYS, setDays, settings } from "./plugin.ts";
+import { ArchivedCount, AutoArchive, setDays, settings } from "./own.ts";
+import { autoArchive } from "./plugin.ts";
 
 const HOUR = 3_600_000;
+const DEFAULT_DAYS = 3;
 const Sessions = autoArchive.selection("sessions", { kinds: [SessionWorkspace], depth: "below", sort: [] });
 const Policy = autoArchive.document("policy", {
 	version: 1,
